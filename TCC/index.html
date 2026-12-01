@@ -189,13 +189,18 @@
         </div>
         <div class="support-layout">
           <article class="estimate-card" aria-labelledby="estimate-title">
-            <p class="eyebrow">Dados registrados em 2025</p>
-            <h3 id="estimate-title">Feminicídios no Brasil em 2025</h3>
+            <div class="estimate-card-heading">
+              <span class="estimate-icon" aria-hidden="true">!</span>
+              <p class="eyebrow">Retrato da violência no Brasil</p>
+            </div>
+            <h3 id="estimate-title">Feminicídios registrados em 2025</h3>
             <p class="estimate-number" aria-label="1.571 feminicídios registrados no Brasil em 2025">1.571</p>
-            <p>Foram registrados 1.571 feminicídios no Brasil em 2025, segundo o 20º Anuário Brasileiro de Segurança Pública, publicado em 2026. É um dado anual consolidado, não uma contagem ao vivo.</p>
-            <a href="https://forumseguranca.org.br/publicacoes/anuario-brasileiro-de-seguranca-publica/" target="_blank" rel="noopener noreferrer">Fonte: Fórum Brasileiro de Segurança Pública — Anuário 2026 (dados de 2025) ↗</a>
+            <p class="estimate-caption">casos registrados no Brasil</p>
+            <p class="estimate-description">Segundo o 20º Anuário Brasileiro de Segurança Pública, publicado em 2026. Um dado anual consolidado — não é uma contagem ao vivo.</p>
+            <a class="estimate-source" href="https://forumseguranca.org.br/publicacoes/anuario-brasileiro-de-seguranca-publica/" target="_blank" rel="noopener noreferrer">Fonte: Fórum Brasileiro de Segurança Pública — Anuário 2026 ↗</a>
           </article>
           <div class="support-services">
+            <p class="services-heading">Precisa de ajuda? Há apoio gratuito e oficial.</p>
             <article class="support-service">
               <span class="support-icon" aria-hidden="true">190</span>
               <div><h3>Emergência: Polícia Militar</h3><p>Se houver perigo imediato, ligue gratuitamente para <a href="tel:190">190</a>.</p></div>
@@ -245,12 +250,19 @@
       <details class="contact-disclosure">
         <summary>Contato com a Save Tech</summary>
         <div class="contact-panel">
+          <div class="contact-intro">
+            <p class="eyebrow">Vamos conversar</p>
+            <h2>Fale com a nossa equipe</h2>
+            <p>Envie uma mensagem sobre parcerias, dúvidas ou sobre o projeto.</p>
+          </div>
           <form id="contact-form">
             <div class="contact-fields">
-              <label>Nome<input name="name" type="text" autocomplete="name" required></label>
+              <label>Nome completo<input name="name" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required></label>
+              <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></label>
+              <label class="contact-message">Mensagem<textarea name="message" rows="4" placeholder="Conte um pouco sobre o que precisa." required></textarea></label>
             </div>
-            <label>Mensagem ou dúvida<textarea name="message" rows="4" required></textarea></label>
-            <button class="button button-orange" type="submit">Testar formulário</button>
+            <button class="button button-orange" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
+            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" tabindex="-1" hidden>O envio ainda não está habilitado. Para conversar com a equipe, use o link “Fale com a Sentra Tech” no menu.</p>
           </form>
         </div>
       </details>
