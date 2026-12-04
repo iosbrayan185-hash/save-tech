@@ -12,7 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accessibility.css">
   <script src="script.js" defer></script>
+  <script src="accessibility.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -169,7 +171,7 @@
     <section class="about-section section-pad" id="sobre">
       <div class="container about-layout">
         <figure class="about-monogram">
-          <img src="edson-dorneles-goncalves.jpg" alt="Edson Dorneles Gonçalves, fundador da Save Tech" loading="lazy">
+          <img src="edson-dorneles-goncalves.png" alt="Edson Dorneles Gonçalves, fundador da Save Tech" loading="lazy">
           <figcaption>Edson Dorneles Gonçalves <span>·</span> Fundador da Save Tech</figcaption>
         </figure>
         <div class="about-copy">
@@ -262,13 +264,163 @@
               <label class="contact-message">Mensagem<textarea name="message" rows="4" placeholder="Conte um pouco sobre o que precisa." required></textarea></label>
             </div>
             <button class="button button-orange" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
-            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" tabindex="-1" hidden>O envio ainda não está habilitado. Para conversar com a equipe, use o link “Fale com a Sentra Tech” no menu.</p>
+            <p class="contact-whatsapp"><a class="button button-outline" href="https://wa.me/5551980259929" target="_blank" rel="noopener noreferrer">Fale conosco pelo WhatsApp: +55 (51) 98025-9929 <span aria-hidden="true">↗</span></a></p>
           </form>
         </div>
       </details>
     </div>
     <div class="container footer-bottom"><span>© <span id="current-year"></span> Save Tech. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div>
   </footer>
+  <div class="contact-success-modal" id="contact-success-modal" hidden>
+    <div class="contact-success-backdrop" aria-hidden="true"></div>
+    <section class="contact-success-dialog" role="alertdialog" aria-modal="true" aria-labelledby="contact-success-title" aria-describedby="contact-success-description" tabindex="-1">
+      <button class="contact-success-close" id="contact-success-close" type="button" aria-label="Fechar confirmação">×</button>
+      <div class="contact-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false"><path d="m14 24 7 7 14-15"></path></svg>
+      </div>
+      <p class="eyebrow contact-success-eyebrow">Mensagem enviada</p>
+      <h2 id="contact-success-title">Recebemos sua mensagem!</h2>
+      <p id="contact-success-description">Um membro da Save Tech entrará em contato com você em breve.</p>
+      <button class="button button-orange contact-success-confirm" id="contact-success-confirm" type="button">Entendi <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+  <div class="a11y-backdrop" id="a11y-backdrop" hidden></div>
+  <button class="a11y-launcher" id="a11y-launcher" type="button" aria-label="Abrir Central de acessibilidade" aria-controls="a11y-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2"></circle><path d="M4.5 8.5h15M12 7v6m0 0-5 8m5-8 5 8M7.5 9l2 5m7-5-2 5"></path></svg>
+  </button>
+  <section class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-title" aria-describedby="a11y-intro" tabindex="-1" hidden>
+    <header class="a11y-panel-header">
+      <span class="a11y-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="4.5" r="2"></circle><path d="M4.5 8.5h15M12 7v6m0 0-5 8m5-8 5 8M7.5 9l2 5m7-5-2 5"></path></svg>
+      </span>
+      <h2 id="a11y-title">Central de acessibilidade</h2>
+      <button class="a11y-close" id="a11y-close" type="button" aria-label="Fechar central de acessibilidade">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+    <div class="a11y-panel-body" id="a11y-panel-body">
+      <p class="a11y-intro" id="a11y-intro">Personalize a visualização e a navegação. Suas preferências ficam salvas neste dispositivo.</p>
+      <p class="a11y-status" id="a11y-status" role="status" aria-live="polite"></p>
+
+      <section class="a11y-section" aria-labelledby="a11y-profiles-title">
+        <h3 id="a11y-profiles-title">Perfis rápidos</h3>
+        <div class="a11y-chip-grid">
+          <button type="button" class="a11y-chip" data-profile="lowVision" aria-pressed="false">Baixa visão</button>
+          <button type="button" class="a11y-chip" data-profile="dyslexia" aria-pressed="false">Dislexia</button>
+          <button type="button" class="a11y-chip" data-profile="focus" aria-pressed="false">TDAH / foco</button>
+          <button type="button" class="a11y-chip" data-profile="motor" aria-pressed="false">Deficiência motora</button>
+          <button type="button" class="a11y-chip" data-profile="sensory" aria-pressed="false">Sensibilidade a estímulos</button>
+        </div>
+      </section>
+
+      <section class="a11y-section" aria-labelledby="a11y-theme-title">
+        <h3 id="a11y-theme-title">Temas e cores</h3>
+        <div class="a11y-chip-grid a11y-theme-grid" role="group" aria-label="Tema de cores">
+          <button type="button" class="a11y-chip" data-theme="original" aria-pressed="false">Original</button>
+          <button type="button" class="a11y-chip" data-theme="standard" aria-pressed="false">Padrão</button>
+          <button type="button" class="a11y-chip" data-theme="contrast" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="a11y-chip" data-theme="dark" aria-pressed="false">Modo escuro</button>
+          <button type="button" class="a11y-chip" data-theme="kuro" aria-pressed="false">Kuro</button>
+          <button type="button" class="a11y-chip" data-theme="pinkvoid" aria-pressed="false">PinkVoid</button>
+          <button type="button" class="a11y-chip" data-theme="redvoid" aria-pressed="false">RedVoid</button>
+          <button type="button" class="a11y-chip" data-theme="yellowvoid" aria-pressed="false">YellowVoid</button>
+          <button type="button" class="a11y-chip" data-theme="greenvoid" aria-pressed="false">GreenVoid</button>
+          <button type="button" class="a11y-chip" data-theme="bluevoid" aria-pressed="false">BlueVoid</button>
+        </div>
+        <div class="a11y-quick-appearance" role="group" aria-label="Aparência rápida">
+          <button type="button" class="a11y-quick-button" data-quick-theme="standard">Perfil claro</button>
+          <button type="button" class="a11y-quick-button" data-quick-theme="dark">Perfil escuro</button>
+        </div>
+        <div class="a11y-switch-list">
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="saturation"><span>Aumentar saturação</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="hideImages"><span>Ocultar imagens</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="invertColors"><span>Inverter cores</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="smartInvert"><span>Inversão inteligente (preserva fotos)</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <label class="a11y-field" for="a11y-color-filter">Filtro para visão de cores
+          <select id="a11y-color-filter">
+            <option value="none">Sem filtro</option>
+            <option value="protanopia">Protanopia (aproximado)</option>
+            <option value="deuteranopia">Deuteranopia (aproximado)</option>
+            <option value="tritanopia">Tritanopia (aproximado)</option>
+            <option value="monochrome">Monocromia</option>
+          </select>
+        </label>
+        <p class="a11y-hint">Filtros de cores são aproximações visuais; não substituem ajustes do sistema ou recursos assistivos.</p>
+      </section>
+
+      <section class="a11y-section" aria-labelledby="a11y-reading-title">
+        <h3 id="a11y-reading-title">Tipografia e leitura</h3>
+        <div class="a11y-text-size">
+          <span id="a11y-text-size-label">Tamanho do texto</span>
+          <div class="a11y-size-controls" role="group" aria-labelledby="a11y-text-size-label">
+            <button type="button" class="a11y-icon-button" data-action="decrease-text" aria-label="Diminuir texto">A−</button>
+            <output id="a11y-text-scale" aria-live="polite">100%</output>
+            <button type="button" class="a11y-icon-button" data-action="increase-text" aria-label="Aumentar texto">A+</button>
+          </div>
+        </div>
+        <div class="a11y-switch-list">
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="dyslexiaFont"><span>Fonte para dislexia (OpenDyslexic, se instalada)</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="lineHeight"><span>Aumentar altura das linhas</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="letterSpacing"><span>Espaçar letras e palavras</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="alignLeft"><span>Alinhar textos à esquerda</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="readableWidth"><span>Limitar largura dos parágrafos</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="textMagnifier"><span>Lupa de texto ao apontar ou focar</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+
+      <section class="a11y-section" aria-labelledby="a11y-content-title">
+        <h3 id="a11y-content-title">Conteúdo e orientação</h3>
+        <div class="a11y-switch-list">
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="highlightLinks"><span>Destacar links</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="highlightHeadings"><span>Destacar títulos</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="imageDescriptions"><span>Mostrar descrições das imagens</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <button type="button" class="a11y-action-button" id="a11y-map-toggle" aria-expanded="false" aria-controls="a11y-page-map">Gerar mapa da página</button>
+        <nav class="a11y-page-map" id="a11y-page-map" aria-label="Mapa da página" hidden><ol id="a11y-page-map-list"></ol></nav>
+      </section>
+
+      <section class="a11y-section" aria-labelledby="a11y-navigation-title">
+        <h3 id="a11y-navigation-title">Movimento e navegação</h3>
+        <div class="a11y-switch-list">
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="pauseAnimations"><span>Pausar animações</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="pauseVideos"><span>Pausar vídeos</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="largeCursor"><span>Aumentar cursor</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="focusHighlight"><span>Destacar foco do teclado</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="readingGuide"><span>Ativar guia de leitura</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="largerTargets"><span>Aumentar áreas clicáveis</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+        </div>
+      </section>
+
+      <section class="a11y-section" aria-labelledby="a11y-audio-title">
+        <h3 id="a11y-audio-title">Áudio e leitura em voz alta</h3>
+        <div class="a11y-switch-list">
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="muteSounds"><span>Silenciar sons da página</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+          <button class="a11y-switch" type="button" role="switch" aria-checked="false" data-setting="captions"><span>Ativar legendas disponíveis</span><span class="a11y-switch-track" aria-hidden="true"></span></button>
+        </div>
+        <label class="a11y-field" for="a11y-voice-speed">Velocidade da voz
+          <select id="a11y-voice-speed">
+            <option value="0.75">0,75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option>
+            <option value="1.5">1,5×</option>
+          </select>
+        </label>
+        <div class="a11y-speech-buttons" role="group" aria-label="Controles de leitura em voz alta">
+          <button type="button" class="a11y-action-button" data-speech="page">Ler página</button>
+          <button type="button" class="a11y-action-button" data-speech="selection">Ler seleção</button>
+          <button type="button" class="a11y-action-button a11y-stop-button" data-speech="stop">Interromper</button>
+        </div>
+        <p class="a11y-hint" id="a11y-speech-support"></p>
+      </section>
+
+      <div class="a11y-panel-footer">
+        <button type="button" class="a11y-reset-button" id="a11y-reset">Restaurar configurações padrão</button>
+      </div>
+    </div>
+  </section>
+  <div class="a11y-tooltip" id="a11y-tooltip" role="tooltip" hidden></div>
+  <div class="a11y-reading-guide" id="a11y-reading-guide" aria-hidden="true" hidden></div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 </body>
 </html>
