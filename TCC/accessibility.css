@@ -8,7 +8,7 @@
   position: fixed;
   z-index: 10001;
   right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px);
   width: 58px;
   height: 58px;
   display: grid;
@@ -269,7 +269,7 @@ html[data-a11y-theme] body .support-service a, html[data-a11y-theme] body .suppo
 html[data-a11y-theme] body .a11y-launcher { color: #fff !important; }
 
 @media (max-width: 600px) {
-  .a11y-launcher { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+  .a11y-launcher { right: max(14px, env(safe-area-inset-right)); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px); width: 54px; height: 54px; }
   .a11y-panel { right: 10px; bottom: 10px; left: 10px; width: auto; max-height: calc(100dvh - 20px); border-radius: 12px; }
   .a11y-panel-header { min-height: 66px; padding: 11px 13px; }
   .a11y-panel-header h2 { font-size: 17px; }
