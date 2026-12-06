@@ -162,9 +162,25 @@ h1, h2, h3 { font-family: var(--font-display); }
 .research-description { margin-bottom: 27px; }
 .research-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 .research-actions .button { min-height: 46px; padding-inline: 16px; font-size: 13px; }
-.research-viewer { min-width: 0; padding: 14px; background: #e8e5e1; }
-.research-viewer iframe { width: 100%; height: 100%; min-height: 570px; display: block; border: 0; background: #fff; }
-.research-viewer p { margin: 10px 0 0; color: #696969; font-size: 11px; line-height: 1.5; text-align: center; }
+.research-viewer { min-width: 0; display: flex; flex-direction: column; padding: 14px; background: #e8e5e1; }
+.research-pdf-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border: 1px solid #ded9d3; border-bottom: 0; border-radius: 4px 4px 0 0; background: #f7f5f2; }
+.research-pdf-navigation, .research-pdf-tools { display: flex; align-items: center; gap: 6px; }
+.research-pdf-button { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 9px; color: #34302d; border: 1px solid #d5d0ca; border-radius: 4px; background: #fff; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .18s, border-color .18s; }
+.research-pdf-button:hover:not(:disabled) { border-color: var(--orange); background: #fff2e9; }
+.research-pdf-button:focus-visible { outline: 3px solid rgba(246,106,18,.45); outline-offset: 2px; }
+.research-pdf-button:disabled { opacity: .48; cursor: not-allowed; }
+.research-pdf-page-count, .research-pdf-zoom { min-width: 54px; color: #514d48; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.research-pdf-page-count { min-width: 78px; }
+.research-pdf-fullscreen { font-size: 15px; }
+.research-pdf-fullscreen-label { font-size: 12px; }
+.research-pdf-frame { width: 100%; height: min(72vh, 760px); min-height: 570px; overflow: auto; border: 1px solid #ded9d3; background: #fff; overscroll-behavior: contain; }
+.research-pdf-frame canvas { display: block; margin-inline: auto; background: #fff; }
+.research-pdf-status { min-height: 18px; margin: 9px 0 0; color: #696969; font-size: 11px; line-height: 1.5; text-align: center; }
+.research-pdf-fallback { margin: 3px 0 0; color: #696969; font-size: 11px; line-height: 1.5; text-align: center; }
+.research-pdf-fallback a { color: var(--orange-deep); text-underline-offset: 2px; }
+.research-viewer:fullscreen { width: 100vw; height: 100dvh; min-height: 0; padding: 12px; background: #e8e5e1; }
+.research-viewer:fullscreen .research-pdf-frame { height: auto; min-height: 0; flex: 1; }
+.research-viewer:fullscreen .research-pdf-fallback { display: none; }
 
 .gallery-lightbox[open] { position: fixed; inset: 0; width: min(100% - 32px, 1180px); max-width: none; max-height: min(94dvh, 960px); overflow: auto; padding: 18px; color: #fff; border: 1px solid #45413d; border-radius: 8px; background: #171717; box-shadow: 0 24px 90px rgba(0,0,0,.6); }
 .gallery-lightbox::backdrop { background: rgba(0,0,0,.84); backdrop-filter: blur(5px); }
@@ -305,7 +321,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   .commitments article { padding-inline: 15px; }
   .validation-list { grid-template-columns: 1fr; gap: 10px; }
   .research-card { grid-template-columns: .9fr 1.1fr; }
-  .research-viewer iframe { min-height: 500px; }
+  .research-pdf-frame { min-height: 500px; }
 }
 
 @media (max-width: 700px) {
@@ -361,7 +377,7 @@ h1, h2, h3 { font-family: var(--font-display); }
   .research-card { grid-template-columns: 1fr; }
   .research-details { padding: 30px 24px; }
   .research-viewer { padding: 10px; }
-  .research-viewer iframe { height: 68dvh; min-height: 440px; }
+  .research-pdf-frame { height: 68dvh; min-height: 440px; }
   .research-actions .button { flex: 1 1 175px; }
   .gallery-lightbox[open] { width: calc(100% - 20px); max-height: 96dvh; padding: 10px; }
   .gallery-lightbox-content { min-height: 84dvh; gap: 9px; }

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="accessibility.css">
   <script src="script.js" defer></script>
   <script src="accessibility.js" defer></script>
+  <script type="module" src="pdf-viewer.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -230,9 +231,25 @@
               <a class="button button-dark" href="Artigo%20da%20Pulseira%20de%20Prote%C3%A7%C3%A3o.pdf" download>Baixar PDF <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div class="research-viewer">
-            <iframe src="Artigo%20da%20Pulseira%20de%20Prote%C3%A7%C3%A3o.pdf#view=FitH" title="Visualizador do artigo científico Pulseira de Proteção para Mulher" loading="lazy"></iframe>
-            <p>Se o PDF não aparecer, use os botões acima para abrir ou baixar o artigo.</p>
+          <div class="research-viewer" data-pdf-viewer data-pdf-url="Artigo%20da%20Pulseira%20de%20Prote%C3%A7%C3%A3o.pdf" aria-label="Leitor do artigo científico">
+            <div class="research-pdf-toolbar" role="toolbar" aria-label="Controles do leitor de PDF">
+              <div class="research-pdf-navigation">
+                <button class="research-pdf-button" type="button" data-pdf-previous aria-label="Página anterior" title="Página anterior" disabled>‹</button>
+                <span class="research-pdf-page-count" data-pdf-page-count aria-live="polite">Carregando artigo…</span>
+                <button class="research-pdf-button" type="button" data-pdf-next aria-label="Próxima página" title="Próxima página" disabled>›</button>
+              </div>
+              <div class="research-pdf-tools">
+                <button class="research-pdf-button" type="button" data-pdf-zoom-out aria-label="Diminuir zoom" title="Diminuir zoom" disabled>−</button>
+                <span class="research-pdf-zoom" data-pdf-zoom aria-live="polite">100%</span>
+                <button class="research-pdf-button" type="button" data-pdf-zoom-in aria-label="Aumentar zoom" title="Aumentar zoom" disabled>+</button>
+                <button class="research-pdf-button research-pdf-fullscreen" type="button" data-pdf-fullscreen aria-label="Visualizar em tela cheia" title="Visualizar em tela cheia" disabled><span aria-hidden="true">⛶</span><span class="research-pdf-fullscreen-label">Tela cheia</span></button>
+              </div>
+            </div>
+            <div class="research-pdf-frame" data-pdf-frame>
+              <canvas data-pdf-canvas aria-label="Página do artigo científico"></canvas>
+            </div>
+            <p class="research-pdf-status" data-pdf-status role="status" aria-live="polite">Preparando visualizador do artigo…</p>
+            <p class="research-pdf-fallback">Se o artigo não carregar, você ainda pode <a href="Artigo%20da%20Pulseira%20de%20Prote%C3%A7%C3%A3o.pdf" target="_blank" rel="noopener noreferrer">abri-lo</a> ou <a href="Artigo%20da%20Pulseira%20de%20Prote%C3%A7%C3%A3o.pdf" download>baixar o PDF</a>.</p>
           </div>
         </article>
       </div>
