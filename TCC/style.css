@@ -99,17 +99,17 @@ h1, h2, h3 { font-family: var(--font-display); }
 .section-heading h2, .values-heading h2, .partners-layout h2 { max-width: 520px; margin-bottom: 0; font-size: clamp(37px, 4.3vw, 53px); font-weight: 800; letter-spacing: -.055em; line-height: 1.18; }
 .section-heading h2 span, .prototype-copy h2 span, .values-heading h2 span, .partners-layout h2 span { color: var(--orange-deep); }
 .intro-copy { padding-top: 34px; }
-.intro-copy p, .prototype-copy > p:not(.eyebrow) { color: #696969; font-size: 16px; line-height: 1.9; }
+.intro-copy p, .prototype-copy > p:not(.eyebrow) { color: #555; font-size: 15px; font-weight: 600; line-height: 1.75; }
 .text-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 8px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; }
 .text-link span { color: var(--orange-deep); font-size: 21px; transition: transform .2s; }
 .text-link:hover span { transform: translateX(4px); }
 .value-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 72px; }
 .value-card { position: relative; min-height: 235px; padding: 28px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, transform .2s; }
 .value-card:hover { border-color: #f1a071; transform: translateY(-4px); }
-.value-number { position: absolute; top: 26px; right: 26px; color: #aaa; font-size: 11px; letter-spacing: .1em; }
-.value-icon { display: grid; width: 43px; height: 43px; margin-bottom: 27px; place-items: center; color: var(--orange-deep); border: 1px solid #f6d7c6; border-radius: 50%; font-size: 24px; }
-.value-card h3 { margin-bottom: 10px; font-size: 19px; font-weight: 800; }
-.value-card p { margin-bottom: 0; color: #777; font-size: 14px; line-height: 1.7; }
+.value-number { display: none; }
+.value-icon { display: grid; width: 54px; height: 54px; margin-bottom: 24px; place-items: center; color: var(--orange-deep); border: 2px solid #efc0a3; border-radius: 50%; background: #fff8f3; font-size: 30px; font-weight: 700; }
+.value-card h3 { margin-bottom: 11px; color: #171717; font-size: 20px; font-weight: 800; line-height: 1.35; }
+.value-card p { margin-bottom: 0; color: #555; font-size: 15px; font-weight: 600; line-height: 1.75; }
 
 .how-section { color: #fff; background: #151515; }
 .how-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 110px; }
@@ -232,14 +232,14 @@ h1, h2, h3 { font-family: var(--font-display); }
 .support-heading h2 span { color: var(--orange-deep); }
 .support-heading > p:last-child { max-width: 690px; margin-bottom: 0; color: #555; font-size: 18px; line-height: 1.75; }
 .support-layout { display: grid; grid-template-columns: 1fr; gap: 28px; }
-.estimate-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; max-width: 880px; margin: 28px auto 0; padding: 21px 24px; color: #fff; border: 1px solid #34302d; border-left: 3px solid var(--orange); border-radius: 6px; background: linear-gradient(145deg, #202020, #111); }
+.estimate-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 220px); gap: 28px; align-items: center; max-width: 880px; margin: 28px auto 0; padding: 21px 24px; color: #fff; border: 1px solid #34302d; border-left: 3px solid var(--orange); border-radius: 6px; background: linear-gradient(145deg, #202020, #111); }
 .estimate-card .eyebrow { margin: 0 0 5px; color: #ff9a5e; font-size: 11px; letter-spacing: .1em; }
 .estimate-card h3 { margin: 0; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.4; }
-.estimate-number { margin: 0; color: #ff8b42; font-family: var(--font-display); font-size: 46px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
-.estimate-caption { margin: 3px 0 0; color: #e2dedb; font-size: 12px; font-weight: 600; }
+.estimate-card .estimate-number { margin: 0; color: #ff8b42; font-family: var(--font-display); font-size: 46px; font-weight: 800; letter-spacing: 0; line-height: 1; white-space: nowrap; }
+.estimate-card .estimate-caption { margin: 6px 0 0; color: #e2dedb; font-size: 13px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
 .estimate-description { max-width: 650px; margin: 8px 0 5px; color: #d0cbc7; font-size: 13px; line-height: 1.6; }
 .estimate-source { display: inline-block; color: #ffb184; font-size: 12px; font-weight: 600; line-height: 1.6; text-underline-offset: 4px; }
-.support-context-stat { text-align: right; }
+.support-context-stat { min-width: 180px; text-align: right; }
 .support-services { display: grid; align-content: start; gap: 13px; }
 .services-heading { margin: 0 0 3px; color: var(--ink); font-family: var(--font-display); font-size: 20px; font-weight: 800; line-height: 1.45; }
 .support-service { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; padding: 23px; border: 1px solid #e8e1db; border-radius: 6px; background: rgba(255,255,255,.92); box-shadow: 0 7px 22px rgba(40,26,15,.045); }
@@ -398,8 +398,9 @@ h1, h2, h3 { font-family: var(--font-display); }
   .support-heading > p:last-child { font-size: 16px; }
   .support-layout { gap: 22px; }
   .estimate-card { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; padding: 18px 20px; }
-  .support-context-stat { display: flex; align-items: baseline; gap: 8px; text-align: left; }
-  .estimate-number { font-size: 38px; }
+  .support-context-stat { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; text-align: left; }
+  .estimate-card .estimate-number { font-size: 38px; }
+  .estimate-card .estimate-caption { margin: 0; white-space: normal; }
   .estimate-description, .support-service p { font-size: 15px; }
   .services-heading { font-size: 18px; }
   .support-service { grid-template-columns: 46px 1fr; gap: 14px; padding: 19px 16px; }
@@ -424,6 +425,18 @@ h1, h2, h3 { font-family: var(--font-display); }
   .gallery-lightbox-stage { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 3px; }
   .gallery-nav-button { width: 34px; height: 34px; font-size: 23px; }
   .gallery-lightbox-stage img { height: 64dvh; }
+}
+
+/* Proporção consistente para textos corridos, sem alterar títulos ou a central de acessibilidade. */
+main p:not(.eyebrow),
+main li,
+main figcaption,
+.footer-main p,
+.contact-intro > p:last-child,
+.footer-bottom {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.75;
 }
 
 @media (max-width: 600px) {
