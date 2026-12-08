@@ -132,6 +132,9 @@ h1, h2, h3 { font-family: var(--font-display); }
 .device-number { display: grid; width: 48px; height: 48px; place-items: center; color: var(--orange-deep); border: 1px solid #efc4aa; border-radius: 50%; background: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 800; }
 .device-category-heading h3 { margin: 0 0 8px; font-size: clamp(23px, 2.5vw, 29px); font-weight: 800; letter-spacing: -.035em; line-height: 1.3; }
 .device-category-heading p { max-width: 790px; margin: 0; color: #696969; font-size: 15px; line-height: 1.75; }
+.device-demo { display: flex; flex-direction: column; align-items: center; margin: 28px 0 0; }
+.device-demo video { display: block; width: auto; height: min(70vh, 850px); max-width: 100%; aspect-ratio: 474 / 850; object-fit: contain; border-radius: 5px; background: #171717; }
+.device-demo figcaption { margin-top: 9px; color: #696969; font-size: 13px; line-height: 1.6; text-align: center; }
 .prototype-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .gallery-item { min-width: 0; overflow: hidden; padding: 0; color: var(--ink); border: 1px solid #e4e0db; border-radius: 5px; background: #fff; text-align: left; cursor: zoom-in; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .gallery-item:hover { transform: translateY(-4px); border-color: #e4a77e; box-shadow: 0 12px 28px rgba(33,24,17,.1); }
